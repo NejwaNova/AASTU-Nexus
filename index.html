@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AASTU Nexus - Student Portal</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="auth-wrapper">
+        <!-- Decoration Elements controlled by CSS -->
+        <div class="auth-decoration"></div>
+
+        <div class="auth-card fade-in">
+            <div class="auth-header">
+                <h1 class="animated-text">AASTU Nexus</h1>
+                <p>Your Academic Gateway</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form">
+                <div class="input-group">
+                    <label>University Email</label>
+                    <input type="email" id="login-email" placeholder="id@aastu.edu.et" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Access Portal</button>
+                <div style="margin-top: 20px;">
+                    <a href="#" id="show-register">Create Student Account</a>
+                </div>
+            </form>
+
+            <!-- Register Form (Hidden) -->
+            <form id="register-form" style="display: none;">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="reg-name" placeholder="Abebe Kebede" required>
+                </div>
+                <div class="input-group">
+                    <label>University Email</label>
+                    <input type="email" id="reg-email" placeholder="first.last@aastu.edu.et" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="reg-pass" placeholder="Create a strong password" required>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Register</button>
+                <div style="margin-top: 20px;">
+                    <a href="#" id="show-login">Back to Login</a>
+                </div>
+            </form>
+            <div id="auth-error" class="error-msg" style="display: none;"></div>
+        </div>
+
+        <div class="nova-badge">
+            Powered by <span class="animated-text">Team Nova 🚀</span>
+        </div>
+    </div>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

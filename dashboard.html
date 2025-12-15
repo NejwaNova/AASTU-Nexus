@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AASTU Nexus - Dashboard</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Color+Emoji&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="brand-logo">
+                <span style="color: var(--primary-color);">AASTU</span> Nexus
+            </div>
+            <ul style="list-style: none; flex-grow: 1;">
+                <li class="nav-item active" data-target="dashboard-home">
+                    <i data-feather="grid"></i> Dashboard
+                </li>
+                <li class="nav-item" data-target="tutor-section">
+                    <i data-feather="book"></i> Tutor Assistant
+                </li>
+                <li class="nav-item" data-target="drop-add-section">
+                    <i data-feather="repeat"></i> Drop & Add
+                </li>
+                <li class="nav-item" data-target="finance-section">
+                    <i data-feather="dollar-sign"></i> Finance
+                </li>
+                <li class="nav-item" data-target="exams-section">
+                    <i data-feather="bell"></i> Exams & News
+                </li>
+            </ul>
+
+            <div style="border-top: 1px solid var(--border-color); padding-top: 20px;">
+                <div id="user-name" style="font-weight: 700; color: var(--text-primary); margin-bottom: 5px;">Student
+                </div>
+
+                <button id="theme-toggle" class="btn-secondary"
+                    style="width: 100%; margin-bottom: 10px; font-size: 0.9rem; padding: 8px;">
+                    🌙 Dark Mode
+                </button>
+
+                <button id="logout-btn"
+                    style="color: var(--text-secondary); background: none; width: 100%; font-size: 0.9rem;">Sign
+                    Out</button>
+            </div>
+            <div style="margin-top: 20px; font-size: 0.8rem; text-align: center;" class="animated-text">Team Nova</div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- 1. DASHBOARD HOME -->
+            <section id="dashboard-home" class="section-view active">
+                <div class="welcome-header">
+                    <h1>Welcome back, <span id="welcome-name" style="color: var(--primary-color);">Student</span>!</h1>
+                    <p>"Innovation is the specific instrument of entrepreneurship."</p>
+                </div>
+
+                <div class="grid-cards">
+                    <div class="feature-card" onclick="navigateTo('tutor-section')">
+                        <div class="icon-box">🎓</div>
+                        <div class="card-title">Tutor Assistant</div>
+                        <div class="card-desc">Access lecture slides, past exams, and worksheets for your department.
+                        </div>
+                    </div>
+
+                    <div class="feature-card" onclick="navigateTo('drop-add-section')">
+                        <div class="icon-box">🔄</div>
+                        <div class="card-title">Drop & Add</div>
+                        <div class="card-desc">Smart conflict checker and seat availability for re-taking courses.</div>
+                    </div>
+
+                    <div class="feature-card" onclick="navigateTo('finance-section')">
+                        <div class="icon-box">💸</div>
+                        <div class="card-title">Finance Helper</div>
+                        <div class="card-desc">Track your monthly allowance and cafeteria spending efficiently.</div>
+                    </div>
+
+                    <div class="feature-card" onclick="navigateTo('exams-section')">
+                        <div class="icon-box">📅</div>
+                        <div class="card-title">Exams & News</div>
+                        <div class="card-desc">Real-time exam countdowns and official university announcements.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. TUTOR SECTION (Updated) -->
+            <section id="tutor-section" class="section-view">
+                <div class="welcome-header">
+                    <h1>Academic Resources</h1>
+                    <p id="tutor-subtitle">Select your category to browse materials.</p>
+                </div>
+
+                <!-- Level 1: Categories -->
+                <div class="grid-cards" id="tutor-categories">
+                    <div class="feature-card" onclick="startTutorFlow('Freshman Course')"
+                        style="cursor: pointer; min-height: 180px;">
+                        <div class="icon-box">📘</div>
+                        <h3>Freshman Course</h3>
+                        <p style="color: var(--text-secondary); margin-top: 10px;">Year 1 Common Courses</p>
+                    </div>
+                    <div class="feature-card" onclick="startTutorFlow('Engineering')"
+                        style="cursor: pointer; min-height: 180px;">
+                        <div class="icon-box">⚙️</div>
+                        <h3>Engineering</h3>
+                        <p style="color: var(--text-secondary); margin-top: 10px;">9 Departments</p>
+                    </div>
+                    <div class="feature-card" onclick="startTutorFlow('Applied Sciences')"
+                        style="cursor: pointer; min-height: 180px;">
+                        <div class="icon-box">🧪</div>
+                        <h3>Applied Sciences</h3>
+                        <p style="color: var(--text-secondary); margin-top: 10px;">4 Departments</p>
+                    </div>
+                </div>
+
+                <!-- Level 1.5: Sub-Fields (Departments) -->
+                <div id="tutor-subfields" style="display: none;">
+                    <button class="btn-secondary" onclick="resetTutor()" style="margin-bottom: 20px;">← Back</button>
+                    <h2 id="subfield-category-title" style="margin-bottom: 20px;">Select Department</h2>
+                    <div class="grid-cards" id="subfield-grid"
+                        style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));">
+                        <!-- JS Injected -->
+                    </div>
+                </div>
+
+                <!-- Level 1.75: Years -->
+                <div id="tutor-years" style="display: none;">
+                    <button class="btn-secondary" onclick="backFromYears()" style="margin-bottom: 20px;">← Back</button>
+                    <h2 id="year-category-title" style="margin-bottom: 20px;">Select Year</h2>
+                    <div class="grid-cards" id="year-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+                        <!-- JS Injected -->
+                    </div>
+                </div>
+
+                <!-- Level 2: Semesters -->
+                <div id="tutor-semesters" style="display: none;">
+                    <button class="btn-secondary" onclick="backFromSemesters()" style="margin-bottom: 20px;">←
+                        Back</button>
+                    <h2 id="sem-category-title" style="margin-bottom: 20px;"></h2>
+                    <div class="grid-cards" style="grid-template-columns: repeat(2, 1fr);">
+                        <div class="feature-card" onclick="openCourses(1)"
+                            style="cursor: pointer; text-align: center; padding: 40px;">
+                            <h3>Semester I</h3>
+                        </div>
+                        <div class="feature-card" onclick="openCourses(2)"
+                            style="cursor: pointer; text-align: center; padding: 40px;">
+                            <h3>Semester II</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Level 3: Courses -->
+                <div id="tutor-courses" style="display: none;">
+                    <button class="btn-secondary" onclick="backToSemesters()" style="margin-bottom: 20px;">←
+                        Back</button>
+                    <h2 id="course-list-title" style="margin-bottom: 20px; color: var(--primary-color);"></h2>
+                    <div class="grid-cards" id="course-grid">
+                        <!-- JS Injected -->
+                    </div>
+                </div>
+
+                <!-- Level 4: Resources -->
+                <div id="tutor-resources" style="display: none;">
+                    <button class="btn-secondary" onclick="backToCourses()" style="margin-bottom: 20px;">← Back</button>
+                    <h2 id="resource-title" style="margin-bottom: 10px;"></h2>
+                    <p style="margin-bottom: 30px; color: var(--text-secondary);">Select a resource type to view
+                        content.</p>
+                    <div class="grid-cards" id="resource-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+                        <!-- JS Injected -->
+                    </div>
+                </div>
+
+                <!-- Level 5: Resource Content (Files) -->
+                <div id="tutor-content-view" style="display: none;">
+                    <button class="btn-secondary" onclick="backToResources()" style="margin-bottom: 20px;">←
+                        Back</button>
+                    <h2 id="content-view-title" style="margin-bottom: 10px;"></h2>
+                    <p id="content-view-subtitle" style="margin-bottom: 30px; color: var(--text-secondary);"></p>
+
+                    <ul id="content-list"
+                        style="background: white; padding: 20px; border-radius: 12px; list-style: none; box-shadow: var(--shadow-sm);">
+                        <!-- JS List Items -->
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 3. DROP & ADD SECTION (Revamped) -->
+            <section id="drop-add-section" class="section-view">
+                <div class="welcome-header">
+                    <div class="tag"
+                        style="background: rgba(59, 130, 246, 0.2); color: #3b82f6; display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-bottom: 10px;">
+                        Official-style • Drop & Add</div>
+                    <h1>🔄 Drop & Add Command Center</h1>
+                    <p>Analyze open sections, simulate timetable conflicts, and register safely.</p>
+                    <div style="margin-top: 10px;">
+                        <span id="da-credit-display" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6; padding: 6px 12px; border-radius: 20px; font-size: 0.9rem; font-weight: 600;">Total Credits: Loading...</span>
+                    </div>
+                </div>
+
+                <!-- Step 1: Planning Grid -->
+                <div class="da-grid-split">
+                    <!-- Left: Combo Planner -->
+                    <div class="card" style="padding: 30px;">
+                        <h3 class="card-title">📉📈 Combo Planner</h3>
+                        <p class="card-desc" style="margin-bottom: 20px;">Swap courses without risking your schedule.
+                        </p>
+
+                        <div class="input-group">
+                            <label>Course to DROP</label>
+                            <select id="da-drop-select"
+                                style="width: 100%; padding: 12px; border-radius: 12px; background: var(--input-bg); color: var(--text-primary); border: 1px solid var(--border-color);">
+                                <option value="">Select a course to drop...</option>
+                                <!-- Populated by JavaScript -->
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Course to ADD</label>
+                            <select id="da-add-select" onchange="checkAvailability()"
+                                style="width: 100%; padding: 12px; border-radius: 12px; background: var(--input-bg); color: var(--text-primary); border: 1px solid var(--border-color);">
+                                <option value="">Select a course...</option>
+                                <option value="am2">Applied Mathematics II (3 credits)</option>
+                                <option value="intro_se">Introduction to Software Engineering (3 credits)</option>
+                                <option value="logic">Logic & Critical Thinking (2 credits)</option>
+                                <option value="english">Communicative English (2 credits)</option>
+                                <option value="physics">General Physics (4 credits)</option>
+                                <option value="cpp">Computer Programming - C++ (4 credits)</option>
+                                <option value="data_struct">Data Structures & Algorithms (4 credits)</option>
+                                <option value="database">Database Systems (3 credits)</option>
+                                <option value="civics">Civics & Ethics (2 credits)</option>
+                                <option value="drawing">Engineering Drawing (2 credits)</option>
+                            </select>
+                        </div>
+
+                        <div id="da-section-select-container" style="display: none;">
+                            <!-- Section selector will be injected here -->
+                        </div>
+
+                        <div id="da-analysis-result" style="margin-top: 20px; display: none;">
+                            <!-- JS Injection Area -->
+                        </div>
+
+                        <button class="btn-primary" onclick="simulateDropAdd()"
+                            style="width: 100%; margin-top: 10px;">Analyze Impact</button>
+                    </div>
+
+                    <!-- Right: Live Availability -->
+                    <div class="card" style="padding: 30px;">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h3 class="card-title">📊 Live Section Availability</h3>
+                            <span class="badge warning" id="conflict-badge" style="display:none">Conflict
+                                Detected</span>
+                        </div>
+
+                        <div class="data-table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Section</th>
+                                        <th>Instructor</th>
+                                        <th>Schedule</th>
+                                        <th>Location</th>
+                                        <th>Seats</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="da-table-body">
+                                    <tr>
+                                        <td colspan="6" style="text-align: center; color: var(--text-secondary);">Select
+                                            a course to view sections.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Visual Timetable -->
+                <div class="card" style="padding: 30px;">
+                    <h3 class="card-title">📅 Simulated Timetable</h3>
+                    <p class="card-desc" style="margin-bottom: 20px;">Visual confirmation of your new weekly schedule.
+                    </p>
+
+                    <div class="timetable-wrapper">
+                        <div class="timetable-grid" id="da-timetable">
+                            <!-- JS Generated Grid -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. FINANCE SECTION -->
+            <section id="finance-section" class="section-view">
+                <div class="welcome-header">
+                    <h1>💸 Finance </h1>
+                    <p>Track your monthly allowance and manage expenses smartly.</p>
+                </div>
+
+                <!-- Setup Panel -->
+                <div id="finance-setup-panel" class="card"
+                    style="max-width: 500px; margin: 0 auto; padding: 40px; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 20px;">💰</div>
+                    <h3>Set Your Budget</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 30px;">Enter your monthly allowance to start
+                        tracking.</p>
+
+                    <div class="input-group">
+                        <label>Monthly Allowance (ETB)</label>
+                        <input type="number" id="monthly-allowance" placeholder="e.g. 2500">
+                    </div>
+                    <div class="input-group">
+                        <label>Duration (Days)</label>
+                        <input type="number" id="duration-days" value="30">
+                    </div>
+                    <div class="input-group">
+                        <label>Daily Spending Limit (ETB)</label>
+                        <input type="number" id="custom-daily-limit" placeholder="e.g. 100">
+                        <small
+                            style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 5px; display: block;">Your
+                            account will lock when you reach this limit each day</small>
+                    </div>
+                    <button class="btn-primary" id="btn-set-budget" style="width: 100%;">Start Tracking</button>
+                </div>
+
+                <!-- Finance Dashboard (New Fintech Layout) -->
+                <div id="finance-dashboard" style="display: none;">
+
+                    <!-- Warning Box (Preserved) -->
+                    <div id="warning-box"
+                        style="display: none; padding: 15px; border-radius: 12px; margin-bottom: 20px; background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; color: #ef4444;">
+                        <span id="warning-message"></span>
+                    </div>
+
+                    <div class="fintech-grid">
+
+                        <!-- Left Panel: Card & Analytics -->
+                        <div class="left-panel">
+
+                            <!-- 1. The "Student Card" -->
+                            <div class="bank-card">
+                                <div class="card-header">
+                                    <span>Student Finance</span>
+                                    <span class="chip"></span>
+                                </div>
+                                <div class="card-balance">
+                                    <span class="label">Total Balance</span>
+                                    <h2 id="remaining-balance-display">0 ETB</h2>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="detail">
+                                        <span class="label">Daily Limit</span>
+                                        <span class="value" id="daily-limit-display">0 ETB</span>
+                                    </div>
+                                    <div class="detail">
+                                        <span class="label">Spent Today</span>
+                                        <span class="value" id="today-spending-display">0 ETB</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 2. Doughnut Chart Section -->
+                            <div class="card" style="padding: 25px; margin-top: 25px;">
+                                <h3 class="card-title" style="margin-bottom: 20px;">Spending Breakdown</h3>
+                                <div class="chart-container">
+                                    <div class="doughnut-chart" id="spending-doughnut">
+                                        <div class="chart-center">
+                                            <span id="total-budget-display"
+                                                style="font-size: 0.9rem; color: var(--text-secondary);">0 ETB</span>
+                                        </div>
+                                    </div>
+                                    <div class="chart-legend" id="chart-legend">
+                                        <!-- JS injected legend items -->
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Right Panel: Actions & History -->
+                        <div class="right-panel">
+
+                            <!-- 4. Quick Actions (Add Expense) -->
+                            <div class="card" style="padding: 25px;">
+                                <h3 class="card-title">⚡ Quick Transaction</h3>
+
+                                <!-- Lock Status Indicator -->
+                                <div id="account-lock-status"
+                                    style="display: none; padding: 12px; border-radius: 10px; margin-bottom: 15px; text-align: center; background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; color: #ef4444;">
+                                    <div style="font-size: 1.5rem; margin-bottom: 5px;">🔒</div>
+                                    <strong>Account Locked</strong>
+                                    <p style="font-size: 0.85rem; margin: 5px 0 0 0;">Daily limit reached. Resets
+                                        tomorrow.</p>
+                                </div>
+
+                                <div class="input-group">
+                                    <label>Category</label>
+                                    <select id="expense-category"
+                                        style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-primary);">
+                                        <option value="Food">Food 🍔</option>
+                                        <option value="Transport">Transport 🚕</option>
+                                        <option value="Printing">Printing 🖨️</option>
+                                        <option value="Data">Data 📶</option>
+                                        <option value="Entertainment">Entertainment 🎬</option>
+                                        <option value="Other">Other 📦</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label>Amount (ETB)</label>
+                                    <input type="number" id="expense-amount" placeholder="0.00"
+                                        style="padding: 12px; font-size: 1rem;">
+                                </div>
+
+                                <div class="quick-btns" style="margin-bottom: 15px;">
+                                    <button onclick="quickAdd(10)">+10</button>
+                                    <button onclick="quickAdd(20)">+20</button>
+                                    <button onclick="quickAdd(50)">+50</button>
+                                </div>
+
+                                <button class="btn-primary" id="btn-add-expense" style="width: 100%; padding: 12px;"
+                                    onclick="addExpense()">Add Expense</button>
+                            </div>
+
+                            <!-- 5. Recent Transactions List -->
+                            <div class="card" style="padding: 25px; margin-top: 25px; flex-grow: 1;">
+                                <div
+                                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                                    <h3 class="card-title" style="margin: 0;">Recent Transactions</h3>
+                                    <div style="display: flex; gap: 8px;">
+                                        <select id="history-filter"
+                                            style="padding: 6px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-primary); font-size: 0.85rem;">
+                                            <option value="all">All</option>
+                                            <option value="today">Today</option>
+                                            <option value="month">Month</option>
+                                        </select>
+                                        <button class="btn-secondary" onclick="exportToCSV()"
+                                            style="padding: 6px 10px; font-size: 0.85rem;">
+                                            ⬇️ CSV
+                                        </button>
+                                    </div>
+                                </div>
+                                <div style="overflow-y: auto; max-height: 400px;">
+                                    <ul id="expense-list" class="modern-list">
+                                        <!-- JS injected items -->
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. EXAMS & ANNOUNCEMENTS SECTION -->
+            <section id="exams-section" class="section-view">
+                <div class="welcome-header">
+                    <h1>📅 Exams & Announcements</h1>
+                    <p>Stay updated with exam schedules, results, and important announcements.</p>
+                </div>
+
+                <!-- Tab Navigation -->
+                <div class="exam-tabs"
+                    style="display: flex; gap: 10px; margin-bottom: 25px; border-bottom: 2px solid var(--border-color); padding-bottom: 10px;">
+                    <button class="exam-tab-btn active" data-tab="schedule" onclick="switchExamTab('schedule')">
+                        📝 Exam Schedule
+                    </button>
+                    <button class="exam-tab-btn" data-tab="results" onclick="switchExamTab('results')">
+                        📊 Results
+                    </button>
+                    <button class="exam-tab-btn" data-tab="papers" onclick="switchExamTab('papers')">
+                        📚 Past Papers
+                    </button>
+                    <button class="exam-tab-btn" data-tab="announcements" onclick="switchExamTab('announcements')">
+                        📢 Announcements
+                    </button>
+                </div>
+
+                <!-- Tab 1: Exam Schedule -->
+                <div id="exam-tab-schedule" class="exam-tab-content active">
+                    <div class="card" style="padding: 20px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <h2 style="margin: 0;">Exam Schedule</h2>
+                        </div>
+
+                        <!-- Freshman Engineering -->
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; margin-bottom: 10px;">
+                            <h3 style="margin: 0;">Freshman Engineering</h3>
+                            <button class="btn-primary" onclick="showAddExamModal('freshman')" style="padding: 8px 16px;">
+                                + Add Exam
+                            </button>
+                        </div>
+                        <div id="exams-grid-freshman" class="grid-cards"
+                            style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));">
+                        </div>
+                        <div id="exams-empty-freshman" style="display: none; text-align: center; padding: 20px;">
+                            <div style="font-size: 2rem; margin-bottom: 10px;">📅</div>
+                            <p style="color: var(--text-secondary);">No upcoming exams for Freshman Engineering.</p>
+                        </div>
+
+                        <!-- Engineering -->
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 25px; margin-bottom: 10px;">
+                            <h3 style="margin: 0;">Engineering</h3>
+                            <button class="btn-primary" onclick="showAddExamModal('engineering')" style="padding: 8px 16px;">
+                                + Add Exam
+                            </button>
+                        </div>
+                        <div id="exams-grid-engineering" class="grid-cards"
+                            style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));">
+                        </div>
+                        <div id="exams-empty-engineering" style="display: none; text-align: center; padding: 20px;">
+                            <div style="font-size: 2rem; margin-bottom: 10px;">📅</div>
+                            <p style="color: var(--text-secondary);">No upcoming exams for Engineering.</p>
+                        </div>
+
+                        <!-- Applied Science -->
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 25px; margin-bottom: 10px;">
+                            <h3 style="margin: 0;">Applied Science</h3>
+                            <button class="btn-primary" onclick="showAddExamModal('applied')" style="padding: 8px 16px;">
+                                + Add Exam
+                            </button>
+                        </div>
+                        <div id="exams-grid-applied" class="grid-cards"
+                            style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));">
+                        </div>
+                        <div id="exams-empty-applied" style="display: none; text-align: center; padding: 20px;">
+                            <div style="font-size: 2rem; margin-bottom: 10px;">📅</div>
+                            <p style="color: var(--text-secondary);">No upcoming exams for Applied Science.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Results -->
+                <div id="exam-tab-results" class="exam-tab-content" style="display: none;">
+                    <h2 style="margin-bottom: 20px;">Exam Results</h2>
+
+                    <div class="card" style="padding: 30px;">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h3 class="card-title" style="margin: 0;">Your Performance</h3>
+                            <select id="results-filter" onchange="filterResults()"
+                                style="padding: 8px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-primary);">
+                                <option value="all">All Semesters</option>
+                                <option value="current">Current Semester</option>
+                                <option value="previous">Previous Semester</option>
+                            </select>
+                        </div>
+
+                        <!-- Results Table -->
+                        <div class="data-table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Course</th>
+                                        <th>Type</th>
+                                        <th>Grade</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="results-table-body">
+                                    <!-- JavaScript populated -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Past Papers -->
+                <div id="exam-tab-papers" class="exam-tab-content" style="display: none;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h2 style="margin: 0;">Past Exam Papers</h2>
+                        <input type="text" id="papers-search" placeholder="Search by course..." onkeyup="searchPapers()"
+                            style="padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-primary); width: 300px;">
+                    </div>
+
+                    <!-- Filter Options -->
+                    <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                        <select id="papers-year-filter" onchange="filterPapers()"
+                            style="padding: 8px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-primary);">
+                            <option value="all">All Years</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                        </select>
+                        <select id="papers-type-filter" onchange="filterPapers()"
+                            style="padding: 8px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-primary);">
+                            <option value="all">All Types</option>
+                            <option value="midterm">Midterm</option>
+                            <option value="final">Final</option>
+                            <option value="quiz">Quiz</option>
+                        </select>
+                    </div>
+
+                    <!-- Papers List -->
+                    <div id="papers-list" class="grid-cards"
+                        style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+                        <!-- JavaScript populated -->
+                    </div>
+                </div>
+
+                <!-- Tab 4: Announcements -->
+                <div id="exam-tab-announcements" class="exam-tab-content" style="display: none;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h2 style="margin: 0;">Latest Announcements</h2>
+                        <select id="announcements-filter" onchange="filterAnnouncements()"
+                            style="padding: 8px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-primary);">
+                            <option value="all">All Categories</option>
+                            <option value="exam">Exams</option>
+                            <option value="result">Results</option>
+                            <option value="schedule">Schedule</option>
+                            <option value="general">General</option>
+                        </select>
+                    </div>
+
+                    <!-- Announcements Feed -->
+                    <div id="announcements-feed">
+                        <!-- JavaScript populated -->
+                    </div>
+                </div>
+
+                <!-- Add Exam Modal -->
+                <div id="add-exam-modal"
+                    style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+                    <div class="card" style="width: 90%; max-width: 500px; padding: 30px; margin: 20px;">
+                        <h2 style="margin-bottom: 20px;">Add New Exam</h2>
+
+                        <div class="input-group">
+                            <label>Exam Track</label>
+                            <select id="new-exam-group">
+                                <option value="freshman">Freshman Engineering</option>
+                                <option value="engineering">Engineering</option>
+                                <option value="applied">Applied Science</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Course Name</label>
+                            <input type="text" id="new-exam-course" placeholder="e.g., Applied Mathematics II">
+                        </div>
+
+                        <div class="input-group">
+                            <label>Exam Type</label>
+                            <select id="new-exam-type">
+                                <option value="Midterm">Midterm</option>
+                                <option value="Final">Final Exam</option>
+                                <option value="Quiz">Quiz</option>
+                            </select>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="input-group">
+                                <label>Date</label>
+                                <input type="date" id="new-exam-date">
+                            </div>
+                            <div class="input-group">
+                                <label>Time</label>
+                                <input type="time" id="new-exam-time">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Location</label>
+                            <input type="text" id="new-exam-location" placeholder="e.g., Hall 204">
+                        </div>
+
+                        <div style="display: flex; gap: 10px; margin-top: 20px;">
+                            <button class="btn-primary" onclick="addExam()" style="flex: 1;">Add Exam</button>
+                            <button class="btn-secondary" onclick="closeAddExamModal()" style="flex: 1;">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="assets/js/main.js"></script>
+    <script>feather.replace();</script>
+</body>
+
+</html>
